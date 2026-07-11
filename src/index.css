@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0d274d;
+  --gold: #ffd366;
+  --ink: #13233b;
+  --muted: #607086;
+  --surface: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.rich-shell {
+  margin-top: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+.rich-shell-expanded {
+  position: fixed;
+  inset: 24px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(13, 39, 77, 0.22);
+}
+
+.rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid #d7e0eb;
+  background: #f8fafc;
+}
+
+.rich-tool {
+  min-height: 38px;
+  min-width: 42px;
+  border: 0;
+  border-right: 1px solid #d7e0eb;
+  background: transparent;
+  padding: 0 0.7rem;
+  color: #283a55;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.rich-tool:hover {
+  background: #eef3fb;
+}
+
+.rich-editor {
+  min-height: 220px;
+  padding: 1rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.75;
+  outline: none;
+}
+
+.rich-shell-expanded .rich-editor {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.rich-editor:empty::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+}
+
+.rich-editor h2,
+.rich-editor h3 {
+  color: var(--navy);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.rich-editor ul,
+.rich-editor ol {
+  padding-left: 1.4rem;
+}
+
+.rich-editor table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rich-editor td,
+.rich-editor th {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem;
+}
+
+.rich-editor img,
+.rich-editor iframe {
+  max-width: 100%;
+}
+
+.rich-editor iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 260px;
+  border: 0;
+}
