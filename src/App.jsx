@@ -20,7 +20,7 @@ import "tinymce/skins/ui/oxide/content.min.css";
 import "tinymce/skins/content/default/content.min.css";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api-nawras.onrender.com/api/v1";
+  import.meta.env.VITE_API_BASE_URL || "https://server.alnawrasplus.com/api/v1";
 
 const emptyService = {
   title: "",
