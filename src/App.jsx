@@ -113,14 +113,17 @@ const titleCase = (value = "") =>
     .join(" ");
 
 function buildServicePattern(form) {
-  const serviceTitle = form.title?.trim() || "Professional Cleaning Service Kuwait";
+  const serviceTitle =
+    form.title?.trim() || "Professional Cleaning Service Kuwait";
   const primaryKeyword =
     String(form.keywords || "")
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean)[0] || serviceTitle;
   const keywordTitle = titleCase(primaryKeyword);
-  const serviceLabel = serviceTitle.replace(/\s+in kuwait$/i, "").replace(/\s+kuwait$/i, "");
+  const serviceLabel = serviceTitle
+    .replace(/\s+in kuwait$/i, "")
+    .replace(/\s+kuwait$/i, "");
   const shortService = serviceLabel || keywordTitle;
   const metaTitle = `${keywordTitle} | Al Nawras Plus Cleaning Services`;
   const metaDescription = `Book ${primaryKeyword} with Al Nawras Plus. Original, reliable cleaning for homes, apartments, villas, and offices across Kuwait governorates.`;
@@ -273,7 +276,14 @@ function buildServicePattern(form) {
   };
 }
 
-function Field({ label, name, value, onChange, textarea = false, type = "text" }) {
+function Field({
+  label,
+  name,
+  value,
+  onChange,
+  textarea = false,
+  type = "text",
+}) {
   const className =
     "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#13233b] outline-none transition focus:border-[#5a4cf0] focus:ring-4 focus:ring-[#5a4cf0]/10";
 
@@ -364,7 +374,10 @@ function LoginPanel({ onLogin }) {
   const [message, setMessage] = useState("");
 
   const update = (event) =>
-    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    setForm((current) => ({
+      ...current,
+      [event.target.name]: event.target.value,
+    }));
 
   const updateRegister = (event) =>
     setRegisterForm((current) => ({
@@ -394,7 +407,11 @@ function LoginPanel({ onLogin }) {
     try {
       await apiRequest("/users", {
         method: "POST",
-        body: JSON.stringify({ ...registerForm, role: "admin", status: "active" }),
+        body: JSON.stringify({
+          ...registerForm,
+          role: "admin",
+          status: "active",
+        }),
       });
       setForm({ email: registerForm.email, password: registerForm.password });
       setRegisterForm(emptyUser);
@@ -424,7 +441,13 @@ function LoginPanel({ onLogin }) {
         </p>
         {mode === "login" ? (
           <div className="mt-7 grid gap-5">
-            <Field label="Email" name="email" onChange={update} type="email" value={form.email} />
+            <Field
+              label="Email"
+              name="email"
+              onChange={update}
+              type="email"
+              value={form.email}
+            />
             <Field
               label="Password"
               name="password"
@@ -435,7 +458,12 @@ function LoginPanel({ onLogin }) {
           </div>
         ) : (
           <div className="mt-7 grid gap-5">
-            <Field label="Name" name="name" onChange={updateRegister} value={registerForm.name} />
+            <Field
+              label="Name"
+              name="name"
+              onChange={updateRegister}
+              value={registerForm.name}
+            />
             <Field
               label="Email"
               name="email"
@@ -468,7 +496,9 @@ function LoginPanel({ onLogin }) {
         >
           {mode === "login" ? "Create first admin" : "Back to login"}
         </button>
-        {message ? <p className="mt-4 text-sm font-black text-[#c72424]">{message}</p> : null}
+        {message ? (
+          <p className="mt-4 text-sm font-black text-[#c72424]">{message}</p>
+        ) : null}
       </form>
     </main>
   );
@@ -488,7 +518,9 @@ function Sidebar({ activeTab, counts, setTab, user }) {
           N
         </div>
         <div className="min-w-0">
-          <h2 className="truncate text-sm font-black text-[#111827]">Al Nawras Plus</h2>
+          <h2 className="truncate text-sm font-black text-[#111827]">
+            Al Nawras Plus
+          </h2>
           <p className="text-xs font-bold text-[#7b8aa2]">Control Panel</p>
         </div>
         <button
@@ -508,8 +540,13 @@ function Sidebar({ activeTab, counts, setTab, user }) {
 
       <nav className="flex-1 overflow-y-auto px-4 py-5">
         <div className="grid gap-2">
-          <button className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-bold text-[#475569]" type="button">
-            <span className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-xs">O</span>
+          <button
+            className="flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-bold text-[#475569]"
+            type="button"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-xs">
+              O
+            </span>
             Overview
           </button>
           {items.map(([id, label, icon]) => (
@@ -538,7 +575,9 @@ function Sidebar({ activeTab, counts, setTab, user }) {
       <div className="border-t border-slate-100 p-4">
         <div className="rounded-xl border border-slate-200 p-3">
           <p className="text-xs font-bold text-[#8a9ab3]">Signed in as</p>
-          <p className="mt-1 truncate text-sm font-black text-[#0f172a]">{user?.name || user?.email}</p>
+          <p className="mt-1 truncate text-sm font-black text-[#0f172a]">
+            {user?.name || user?.email}
+          </p>
         </div>
       </div>
     </aside>
@@ -586,7 +625,9 @@ function ResourceTable({ type, items, onEdit, onDelete }) {
       <table className="w-full min-w-[760px] border-collapse text-left">
         <thead className="bg-[#fbfcff]">
           <tr className="border-b border-slate-100 text-xs font-black uppercase tracking-[0.16em] text-[#667893]">
-            <th className="px-6 py-5">{isUsers ? "User Details" : "Content Details"}</th>
+            <th className="px-6 py-5">
+              {isUsers ? "User Details" : "Content Details"}
+            </th>
             <th className="px-6 py-5">{isUsers ? "Role" : "Slug"}</th>
             <th className="px-6 py-5">Status</th>
             <th className="px-6 py-5 text-center">Actions</th>
@@ -595,9 +636,14 @@ function ResourceTable({ type, items, onEdit, onDelete }) {
         <tbody>
           {items.length ? (
             items.map((item) => (
-              <tr className="border-b border-slate-100 last:border-0" key={`${type}-${item.id}`}>
+              <tr
+                className="border-b border-slate-100 last:border-0"
+                key={`${type}-${item.id}`}
+              >
                 <td className="px-6 py-5">
-                  <h3 className="text-sm font-black text-[#111827]">{item.title || item.name}</h3>
+                  <h3 className="text-sm font-black text-[#111827]">
+                    {item.title || item.name}
+                  </h3>
                   <p className="mt-1 line-clamp-2 max-w-xl text-xs font-bold leading-6 text-[#8796ad]">
                     {item.excerpt || item.email || "No description"}
                   </p>
@@ -632,7 +678,10 @@ function ResourceTable({ type, items, onEdit, onDelete }) {
             ))
           ) : (
             <tr>
-              <td className="px-6 py-10 text-sm font-black text-[#8796ad]" colSpan="4">
+              <td
+                className="px-6 py-10 text-sm font-black text-[#8796ad]"
+                colSpan="4"
+              >
                 No records found.
               </td>
             </tr>
@@ -643,7 +692,13 @@ function ResourceTable({ type, items, onEdit, onDelete }) {
   );
 }
 
-function Pagination({ currentPage, onPageChange, pageSize, totalItems, totalPages }) {
+function Pagination({
+  currentPage,
+  onPageChange,
+  pageSize,
+  totalItems,
+  totalPages,
+}) {
   if (!totalItems) return null;
 
   const start = (currentPage - 1) * pageSize + 1;
@@ -703,7 +758,9 @@ function ResourceModal({ children, isOpen, mode, onClose, resourceLabel }) {
               {resourceLabel}
             </p>
             <h2 className="mt-1 text-2xl font-black text-[#111827]">
-              {mode === "edit" ? `Edit ${resourceLabel}` : `Create ${resourceLabel}`}
+              {mode === "edit"
+                ? `Edit ${resourceLabel}`
+                : `Create ${resourceLabel}`}
             </h2>
           </div>
           <button
@@ -714,22 +771,34 @@ function ResourceModal({ children, isOpen, mode, onClose, resourceLabel }) {
             x
           </button>
         </div>
-        <div className="max-h-[calc(92vh-90px)] overflow-y-auto p-6">{children}</div>
+        <div className="max-h-[calc(92vh-90px)] overflow-y-auto p-6">
+          {children}
+        </div>
       </div>
     </div>
   );
 }
 
-function ServiceForm({ editingId, form, onApplyPattern, onCancel, onChange, onSubmit }) {
+function ServiceForm({
+  editingId,
+  form,
+  onApplyPattern,
+  onCancel,
+  onChange,
+  onSubmit,
+}) {
   return (
     <form className="grid gap-5" onSubmit={onSubmit}>
       <div className="rounded-2xl border border-[#f4d38b] bg-[#fff9e8] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-black text-[#0d274d]">SEO Service Pattern</h3>
+            <h3 className="text-base font-black text-[#0d274d]">
+              SEO Service Pattern
+            </h3>
             <p className="mt-1 text-sm font-bold leading-6 text-[#7b6a4a]">
-              Title and target keywords থেকে original structured service content, headings,
-              meta copy, benefits, and related searches generate করবে.
+              Title and target keywords থেকে original structured service
+              content, headings, meta copy, benefits, and related searches
+              generate করবে.
             </p>
           </div>
           <button
@@ -742,14 +811,40 @@ function ServiceForm({ editingId, form, onApplyPattern, onCancel, onChange, onSu
         </div>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Title" name="title" onChange={onChange} value={form.title} />
+        <Field
+          label="Title"
+          name="title"
+          onChange={onChange}
+          value={form.title}
+        />
         <Field label="Slug" name="slug" onChange={onChange} value={form.slug} />
       </div>
-      <Field label="Excerpt" name="excerpt" onChange={onChange} textarea value={form.excerpt} />
-      <RichContentEditor label="Content" name="content" onChange={onChange} value={form.content} />
+      <Field
+        label="Excerpt"
+        name="excerpt"
+        onChange={onChange}
+        textarea
+        value={form.excerpt}
+      />
+      <RichContentEditor
+        label="Content"
+        name="content"
+        onChange={onChange}
+        value={form.content}
+      />
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Image URL" name="image" onChange={onChange} value={form.image} />
-        <Field label="Meta Title" name="metaTitle" onChange={onChange} value={form.metaTitle} />
+        <Field
+          label="Image URL"
+          name="image"
+          onChange={onChange}
+          value={form.image}
+        />
+        <Field
+          label="Meta Title"
+          name="metaTitle"
+          onChange={onChange}
+          value={form.metaTitle}
+        />
       </div>
       <Field
         label="Meta Description"
@@ -787,14 +882,40 @@ function BlogForm({ editingId, form, onCancel, onChange, onSubmit }) {
   return (
     <form className="grid gap-5" onSubmit={onSubmit}>
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Title" name="title" onChange={onChange} value={form.title} />
+        <Field
+          label="Title"
+          name="title"
+          onChange={onChange}
+          value={form.title}
+        />
         <Field label="Slug" name="slug" onChange={onChange} value={form.slug} />
       </div>
-      <Field label="Excerpt" name="excerpt" onChange={onChange} textarea value={form.excerpt} />
-      <RichContentEditor label="Content" name="content" onChange={onChange} value={form.content} />
+      <Field
+        label="Excerpt"
+        name="excerpt"
+        onChange={onChange}
+        textarea
+        value={form.excerpt}
+      />
+      <RichContentEditor
+        label="Content"
+        name="content"
+        onChange={onChange}
+        value={form.content}
+      />
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Image URL" name="image" onChange={onChange} value={form.image} />
-        <Field label="Meta Title" name="metaTitle" onChange={onChange} value={form.metaTitle} />
+        <Field
+          label="Image URL"
+          name="image"
+          onChange={onChange}
+          value={form.image}
+        />
+        <Field
+          label="Meta Title"
+          name="metaTitle"
+          onChange={onChange}
+          value={form.metaTitle}
+        />
       </div>
       <Field
         label="Meta Description"
@@ -825,7 +946,13 @@ function UserForm({ editingId, form, onCancel, onChange, onSubmit }) {
   return (
     <form className="grid gap-5" onSubmit={onSubmit}>
       <Field label="Name" name="name" onChange={onChange} value={form.name} />
-      <Field label="Email" name="email" onChange={onChange} type="email" value={form.email} />
+      <Field
+        label="Email"
+        name="email"
+        onChange={onChange}
+        type="email"
+        value={form.email}
+      />
       <Field
         label={editingId ? "New Password (optional)" : "Password"}
         name="password"
@@ -857,7 +984,10 @@ function UserForm({ editingId, form, onCancel, onChange, onSubmit }) {
 function FormActions({ editingId, label, onCancel }) {
   return (
     <div className="flex flex-wrap gap-3 pt-2">
-      <button className="h-12 rounded-xl bg-[#5a4cf0] px-6 text-sm font-black text-white" type="submit">
+      <button
+        className="h-12 rounded-xl bg-[#5a4cf0] px-6 text-sm font-black text-white"
+        type="submit"
+      >
         {editingId ? `Update ${label}` : `Create ${label}`}
       </button>
       <button
@@ -883,7 +1013,11 @@ export default function App() {
   const [serviceForm, setServiceForm] = useState(emptyService);
   const [blogForm, setBlogForm] = useState(emptyBlog);
   const [userForm, setUserForm] = useState(emptyUser);
-  const [editing, setEditing] = useState({ services: null, blogs: null, users: null });
+  const [editing, setEditing] = useState({
+    services: null,
+    blogs: null,
+    users: null,
+  });
   const [modalOpen, setModalOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
@@ -943,7 +1077,10 @@ export default function App() {
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / perPage));
   const safePage = Math.min(page, totalPages);
-  const paginatedItems = filteredItems.slice((safePage - 1) * perPage, safePage * perPage);
+  const paginatedItems = filteredItems.slice(
+    (safePage - 1) * perPage,
+    safePage * perPage,
+  );
 
   const counts = {
     services: services.length,
@@ -1051,7 +1188,8 @@ export default function App() {
   const deleteItem = async (item) => {
     const label = item.title || item.name || item.email;
     if (!window.confirm(`Delete "${label}"?`)) return;
-    const path = tab === "services" ? "/services" : tab === "blogs" ? "/blogs" : "/users";
+    const path =
+      tab === "services" ? "/services" : tab === "blogs" ? "/blogs" : "/users";
     setMessage("Deleting...");
     try {
       await apiRequest(`${path}/${item.id}`, { method: "DELETE" });
@@ -1074,7 +1212,9 @@ export default function App() {
         <ServiceForm
           editingId={editing.services}
           form={serviceForm}
-          onApplyPattern={() => setServiceForm((current) => buildServicePattern(current))}
+          onApplyPattern={() =>
+            setServiceForm((current) => buildServicePattern(current))
+          }
           onCancel={closeModal}
           onChange={updateService}
           onSubmit={saveService}
@@ -1123,16 +1263,23 @@ export default function App() {
       <div className="lg:pl-[280px]">
         <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-2xl font-black text-[#111827]">{resourceMeta[tab].singular}</h1>
+            <h1 className="text-2xl font-black text-[#111827]">
+              {resourceMeta[tab].singular}
+            </h1>
             <div className="flex items-center gap-3">
-              <button className="hidden h-10 rounded-xl border border-slate-200 px-4 text-sm font-black text-[#0d274d] sm:block" type="button">
+              <button
+                className="hidden h-10 rounded-xl border border-slate-200 px-4 text-sm font-black text-[#0d274d] sm:block"
+                type="button"
+              >
                 BN
               </button>
               <div className="grid h-10 w-10 place-items-center rounded-full bg-[#dcfce7] text-sm font-black text-[#16813a]">
                 {(user.name || user.email || "A").slice(0, 2).toUpperCase()}
               </div>
               <div className="hidden sm:block">
-                <p className="text-sm font-black text-[#111827]">{user.name || "Admin User"}</p>
+                <p className="text-sm font-black text-[#111827]">
+                  {user.name || "Admin User"}
+                </p>
                 <p className="mt-0.5 inline-flex rounded bg-[#0aa66a] px-2 py-0.5 text-xs font-black text-white">
                   {user.role || "Admin"}
                 </p>
@@ -1168,8 +1315,12 @@ export default function App() {
           <div className="rounded-3xl bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,.06)] md:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-black text-[#111827]">{resourceMeta[tab].title}</h2>
-                <p className="mt-2 text-sm font-bold text-[#667893]">{resourceMeta[tab].subtitle}</p>
+                <h2 className="text-2xl font-black text-[#111827]">
+                  {resourceMeta[tab].title}
+                </h2>
+                <p className="mt-2 text-sm font-bold text-[#667893]">
+                  {resourceMeta[tab].subtitle}
+                </p>
               </div>
               <button
                 className="h-12 rounded-2xl bg-[#5a4cf0] px-6 text-sm font-black text-white shadow-[0_14px_30px_rgba(90,76,240,.28)]"
@@ -1227,7 +1378,12 @@ export default function App() {
             </div>
 
             <div className="overflow-x-auto">
-              <ResourceTable items={paginatedItems} onDelete={deleteItem} onEdit={openEdit} type={tab} />
+              <ResourceTable
+                items={paginatedItems}
+                onDelete={deleteItem}
+                onEdit={openEdit}
+                type={tab}
+              />
             </div>
             <Pagination
               currentPage={safePage}
